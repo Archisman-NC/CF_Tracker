@@ -1,7 +1,22 @@
-// content.js
-// Author:
-// Author URI: https://
-// Author Github URI: https://www.github.com/
-// Project Repository URI: https://github.com/
-// Description: Handles all the webpage level activities (e.g. manipulating page data, etc.)
-// License: MIT
+const bookmarkImgUrl = chrome.runtime.getURL("assets/bookmark.png")
+
+
+
+const addBookmarkButton = () => {
+    const BookmarkButton = document.createElement('img');
+    BookmarkButton.id = 'add-bookmark-button';
+    BookmarkButton.src = bookmarkImgUrl;
+
+    BookmarkButton.style.height = '30px';
+    BookmarkButton.style.width = '30px';
+
+    const askDoubtButton = document.getElementsByClassName("time-limit")[0];
+
+    askDoubtButton.insertAdjacentElement('beforebegin',BookmarkButton);
+
+
+
+
+}
+
+window.addEventListener("load",addBookmarkButton)
